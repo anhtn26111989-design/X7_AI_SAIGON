@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Phong cách 1 — Minimal / Modern SaaS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#4F46E5;
+    --accent-light:#EEF2FF;
+    --text:#111827;
+    --muted:#6B7280;
+    --border:#E5E7EB;
+    --bg:#F9FAFB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
+  header{background:#fff;border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:10px;height:10px;background:var(--accent);border-radius:50%;}
+  nav.tabs{display:flex;gap:8px;background:var(--bg);border:1px solid var(--border);padding:4px;border-radius:10px;}
+  nav.tabs a{padding:8px 18px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;}
+  nav.tabs a.active{background:var(--accent);color:#fff;}
+  .container{max-width:1200px;margin:32px auto;padding:0 24px;}
+  h1{font-size:22px;margin-bottom:4px;}
+  p.sub{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px;}
+  .tpl-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:.15s;}
+  .tpl-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+  .tpl-thumb{height:110px;background:linear-gradient(135deg,#c7d2fe,#a5b4fc);}
+  .tpl-name{padding:10px 12px;font-size:13px;font-weight:600;}
+  .editor{display:grid;grid-template-columns:1fr 360px;gap:24px;}
+  .canvas-wrap{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center;}
+  .canvas{width:100%;aspect-ratio:1/1;border-radius:12px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#93a5cf 0%, #6b83b8 60%, #4a608f 100%);}
+  .overlay-bar{position:absolute;left:0;right:0;bottom:0;background:rgba(17,24,39,.72);color:#fff;padding:18px 20px;}
+  .overlay-bar h3{font-size:18px;margin-bottom:4px;}
+  .overlay-bar .price{color:#a5b4fc;font-weight:700;font-size:16px;margin-bottom:6px;}
+  .overlay-bar .meta{font-size:12px;color:#d1d5db;}
+  .logo-badge{position:absolute;top:16px;left:16px;width:44px;height:44px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);}
+  .panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;}
+  .panel h2{font-size:15px;margin-bottom:16px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500;}
+  .field input, .field .upload{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;}
+  .upload{display:flex;align-items:center;justify-content:center;height:70px;border-style:dashed;color:var(--muted);cursor:pointer;}
+  .btn-primary{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;margin-top:8px;}
+  .btn-primary:hover{opacity:.9;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="dot"></span> BrandShot</div>
+  <nav class="tabs">
+    <a href="#" class="active">Bất động sản</a>
+    <a href="#">Spa</a>
+    <a href="#">Khác</a>
+  </nav>
+  <div style="width:80px"></div>
+</header>
+
+<div class="container">
+  <h1>Chọn mẫu thiết kế</h1>
+  <p class="sub">Chọn 1 template, sau đó điền thông tin bên dưới để tạo ảnh.</p>
+
+  <div class="gallery">
+    <div class="tpl-card selected"><div class="tpl-thumb"></div><div class="tpl-name">Nhà phố hiện đại</div></div>
+    <div class="tpl-card"><div class="tpl-thumb" style="background:linear-gradient(135deg,#fde68a,#fbbf24)"></div><div class="tpl-name">Căn hộ cao cấp</div></div>
+    <div class="tpl-card"><div class="tpl-thumb" style="background:linear-gradient(135deg,#a7f3d0,#34d399)"></div><div class="tpl-name">Biệt thự sân vườn</div></div>
+    <div class="tpl-card"><div class="tpl-thumb" style="background:linear-gradient(135deg,#fecaca,#f87171)"></div><div class="tpl-name">Đất nền dự án</div></div>
+  </div>
+
+  <div class="editor">
+    <div class="canvas-wrap">
+      <div class="canvas">
+        <div class="logo-badge">LOGO</div>
+        <div class="overlay-bar">
+          <h3>Nhà phố 3 tầng mặt tiền đường lớn</h3>
+          <div class="price">3.2 tỷ</div>
+          <div class="meta">80m² · 3 PN · Quận 7, TP.HCM · 0909 xxx xxx</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Thông tin</h2>
+      <div class="field"><label>Tiêu đề</label><input type="text" value="Nhà phố 3 tầng mặt tiền đường lớn"></div>
+      <div class="field"><label>Giá</label><input type="text" value="3.2 tỷ"></div>
+      <div class="field"><label>Diện tích</label><input type="text" value="80m²"></div>
+      <div class="field"><label>Địa chỉ</label><input type="text" value="Quận 7, TP.HCM"></div>
+      <div class="field"><label>Số điện thoại</label><input type="text" value="0909 xxx xxx"></div>
+      <div class="field"><label>Logo</label><div class="upload">Kéo thả hoặc chọn file logo</div></div>
+      <div class="field"><label>Ảnh nền</label><div class="upload">Tải ảnh lên / chọn từ thư viện</div></div>
+      <button class="btn-primary">Tải ảnh xuống</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

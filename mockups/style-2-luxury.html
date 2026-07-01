@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Phong cách 2 — Luxury / Sang trọng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A227;
+    --navy:#0B1120;
+    --navy-2:#151E33;
+    --text:#F3F4F6;
+    --muted:#9CA3AF;
+    --border:#28324A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);}
+  header{background:var(--navy-2);border-bottom:1px solid var(--border);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:var(--gold);letter-spacing:.5px;}
+  nav.tabs{display:flex;gap:28px;}
+  nav.tabs a{text-decoration:none;color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid transparent;}
+  nav.tabs a.active{color:var(--gold);border-color:var(--gold);}
+  .container{max-width:1200px;margin:36px auto;padding:0 24px;}
+  h1{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px;}
+  p.sub{color:var(--muted);font-size:14px;margin-bottom:26px;}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:44px;}
+  .tpl-card{background:var(--navy-2);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;}
+  .tpl-card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+  .tpl-thumb{height:110px;background:linear-gradient(135deg,#2b3350,#1a2338);}
+  .tpl-name{padding:12px;font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;}
+  .editor{display:grid;grid-template-columns:1fr 360px;gap:24px;}
+  .canvas-wrap{background:var(--navy-2);border:1px solid var(--border);border-radius:4px;padding:28px;display:flex;align-items:center;justify-content:center;}
+  .canvas{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#3a4363 0%, #232c48 55%, #10152a 100%);border:1px solid var(--gold);}
+  .frame-inset{position:absolute;inset:12px;border:1px solid rgba(201,162,39,.5);pointer-events:none;}
+  .overlay-bar{position:absolute;left:12px;right:12px;bottom:12px;padding:20px;text-align:center;}
+  .overlay-bar h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:8px;letter-spacing:.5px;}
+  .overlay-bar .price{color:var(--gold);font-weight:600;font-size:16px;margin-bottom:8px;letter-spacing:1px;}
+  .overlay-bar .meta{font-size:11px;color:#cbd5e1;letter-spacing:1px;text-transform:uppercase;}
+  .divider{width:40px;height:1px;background:var(--gold);margin:0 auto 10px;}
+  .logo-badge{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+  .panel{background:var(--navy-2);border:1px solid var(--border);border-radius:4px;padding:22px;}
+  .panel h2{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:18px;color:var(--gold);}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase;}
+  .field input, .field .upload{width:100%;padding:10px 12px;background:var(--navy);border:1px solid var(--border);border-radius:2px;font-size:13px;font-family:inherit;color:var(--text);}
+  .upload{display:flex;align-items:center;justify-content:center;height:70px;border-style:dashed;color:var(--muted);cursor:pointer;}
+  .btn-primary{width:100%;padding:13px;background:var(--gold);color:var(--navy);border:none;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:8px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BrandShot</div>
+  <nav class="tabs">
+    <a href="#" class="active">Bất động sản</a>
+    <a href="#">Spa</a>
+    <a href="#">Khác</a>
+  </nav>
+  <div style="width:80px"></div>
+</header>
+
+<div class="container">
+  <h1>Chọn mẫu thiết kế</h1>
+  <p class="sub">Chọn 1 template, sau đó điền thông tin bên dưới để tạo ảnh.</p>
+
+  <div class="gallery">
+    <div class="tpl-card selected"><div class="tpl-thumb"></div><div class="tpl-name">Nhà phố hiện đại</div></div>
+    <div class="tpl-card"><div class="tpl-thumb" style="background:linear-gradient(135deg,#3d3320,#5c4a22)"></div><div class="tpl-name">Căn hộ cao cấp</div></div>
+    <div class="tpl-card"><div class="tpl-thumb" style="background:linear-gradient(135deg,#233d33,#1a2e26)"></div><div class="tpl-name">Biệt thự sân vườn</div></div>
+    <div class="tpl-card"><div class="tpl-thumb" style="background:linear-gradient(135deg,#3d2323,#2e1a1a)"></div><div class="tpl-name">Đất nền dự án</div></div>
+  </div>
+
+  <div class="editor">
+    <div class="canvas-wrap">
+      <div class="canvas">
+        <div class="frame-inset"></div>
+        <div class="logo-badge">Your Logo</div>
+        <div class="overlay-bar">
+          <h3>Nhà phố 3 tầng mặt tiền đường lớn</h3>
+          <div class="divider"></div>
+          <div class="price">3.2 TỶ</div>
+          <div class="meta">80M² · 3 PN · QUẬN 7, TP.HCM · 0909 XXX XXX</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Thông tin</h2>
+      <div class="field"><label>Tiêu đề</label><input type="text" value="Nhà phố 3 tầng mặt tiền đường lớn"></div>
+      <div class="field"><label>Giá</label><input type="text" value="3.2 tỷ"></div>
+      <div class="field"><label>Diện tích</label><input type="text" value="80m²"></div>
+      <div class="field"><label>Địa chỉ</label><input type="text" value="Quận 7, TP.HCM"></div>
+      <div class="field"><label>Số điện thoại</label><input type="text" value="0909 xxx xxx"></div>
+      <div class="field"><label>Logo</label><div class="upload">Kéo thả hoặc chọn file logo</div></div>
+      <div class="field"><label>Ảnh nền</label><div class="upload">Tải ảnh lên / chọn từ thư viện</div></div>
+      <button class="btn-primary">Tải ảnh xuống</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

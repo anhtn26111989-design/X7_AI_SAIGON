@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Phong cách 3 — Playful / Canva-style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF5C8A;
+    --purple:#8B5CF6;
+    --orange:#FFA53E;
+    --text:#1F2937;
+    --muted:#6B7280;
+    --bg:#FFF7F0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Poppins','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+  }
+  button,input{font-family:inherit;}
+  header{background:#fff;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+  .logo{font-weight:700;font-size:19px;background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  nav.tabs{display:flex;gap:10px;}
+  nav.tabs a{padding:10px 20px;border-radius:20px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;background:#F3F4F6;}
+  nav.tabs a.active{background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;}
+  .container{max-width:1200px;margin:32px auto;padding:0 24px;}
+  h1{font-size:23px;margin-bottom:4px;font-weight:700;}
+  p.sub{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:40px;}
+  .tpl-card{background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.15s;}
+  .tpl-card.selected{outline:3px solid var(--pink);outline-offset:2px;}
+  .tpl-thumb{height:110px;background:linear-gradient(135deg,#FFB199,#FF5C8A);}
+  .tpl-name{padding:12px 14px;font-size:13px;font-weight:600;}
+  .editor{display:grid;grid-template-columns:1fr 360px;gap:24px;}
+  .canvas-wrap{background:#fff;border-radius:28px;padding:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.06);}
+  .canvas{width:100%;aspect-ratio:1/1;border-radius:20px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#FFD3A5 0%, #FD6585 60%, #8B5CF6 100%);}
+  .sticker{position:absolute;top:16px;left:16px;background:#fff;padding:8px 14px;border-radius:16px;font-size:12px;font-weight:700;color:var(--pink);box-shadow:0 3px 10px rgba(0,0,0,.15);}
+  .overlay-bar{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 16px rgba(0,0,0,.15);}
+  .overlay-bar h3{font-size:16px;margin-bottom:6px;font-weight:700;}
+  .overlay-bar .price{display:inline-block;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:12px;margin-bottom:6px;}
+  .overlay-bar .meta{font-size:11px;color:var(--muted);margin-top:4px;}
+  .panel{background:#fff;border-radius:24px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.06);}
+  .panel h2{font-size:16px;margin-bottom:16px;font-weight:700;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+  .field input, .field .upload{width:100%;padding:11px 14px;border:2px solid #F3F4F6;border-radius:14px;font-size:13px;font-family:inherit;background:#FAFAFA;}
+  .upload{display:flex;align-items:center;justify-content:center;height:72px;border-style:dashed;border-color:#E5E7EB;color:var(--muted);cursor:pointer;}
+  .btn-primary{width:100%;padding:13px;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;border:none;border-radius:16px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;box-shadow:0 4px 14px rgba(255,92,138,.35);}
+</style>
+</head>
+<body>
+<header>
+  <a href="landing-page.html" class="logo">✦ BrandShot</a>
+  <nav class="tabs">
+    <a href="#" class="active" data-category="bat-dong-san">Bất động sản</a>
+    <a href="#" data-category="spa">Spa</a>
+    <a href="#" data-category="quan-ca-phe">Quán cà phê</a>
+    <a href="#" data-category="khac">Khác</a>
+  </nav>
+  <div style="width:80px"></div>
+</header>
+
+<div class="container">
+  <h1>Chọn mẫu thiết kế 🎨</h1>
+  <p class="sub">Chọn 1 template, sau đó điền thông tin bên dưới để tạo ảnh.</p>
+
+  <div class="gallery">
+    <!-- Bất động sản -->
+    <div class="tpl-card selected" data-category="bat-dong-san"><div class="tpl-thumb"></div><div class="tpl-name">Nhà phố hiện đại</div></div>
+    <div class="tpl-card" data-category="bat-dong-san"><div class="tpl-thumb" style="background:linear-gradient(135deg,#A8EDEA,#FED6E3)"></div><div class="tpl-name">Căn hộ cao cấp</div></div>
+    <div class="tpl-card" data-category="bat-dong-san"><div class="tpl-thumb" style="background:linear-gradient(135deg,#84FAB0,#8FD3F4)"></div><div class="tpl-name">Biệt thự sân vườn</div></div>
+    <div class="tpl-card" data-category="bat-dong-san"><div class="tpl-thumb" style="background:linear-gradient(135deg,#FBC2EB,#A6C1EE)"></div><div class="tpl-name">Đất nền dự án</div></div>
+
+    <!-- Spa -->
+    <div class="tpl-card" data-category="spa" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#D8B4FE,#F0ABFC)"></div><div class="tpl-name">Trọn gói chăm sóc da</div></div>
+    <div class="tpl-card" data-category="spa" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#99F6E4,#67E8F9)"></div><div class="tpl-name">Massage thư giãn</div></div>
+    <div class="tpl-card" data-category="spa" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#FDA4AF,#FDBA74)"></div><div class="tpl-name">Ưu đãi khai trương</div></div>
+    <div class="tpl-card" data-category="spa" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#C4B5FD,#93C5FD)"></div><div class="tpl-name">Gói đôi tình nhân</div></div>
+
+    <!-- Quán cà phê -->
+    <div class="tpl-card" data-category="quan-ca-phe" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#D9B08C,#F5E1A4)"></div><div class="tpl-name">Combo sáng giá</div></div>
+    <div class="tpl-card" data-category="quan-ca-phe" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#FDE68A,#FCA5A5)"></div><div class="tpl-name">Menu mùa hè</div></div>
+    <div class="tpl-card" data-category="quan-ca-phe" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#BEF264,#86EFAC)"></div><div class="tpl-name">Khuyến mãi cuối tuần</div></div>
+    <div class="tpl-card" data-category="quan-ca-phe" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#FCA5A5,#FDBA74)"></div><div class="tpl-name">Không gian quán mới</div></div>
+
+    <!-- Khác -->
+    <div class="tpl-card" data-category="khac" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#A5F3FC,#818CF8)"></div><div class="tpl-name">Giới thiệu thương hiệu</div></div>
+    <div class="tpl-card" data-category="khac" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#FBCFE8,#F9A8D4)"></div><div class="tpl-name">Sự kiện khai trương</div></div>
+    <div class="tpl-card" data-category="khac" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#FDE047,#FDBA74)"></div><div class="tpl-name">Tuyển dụng</div></div>
+    <div class="tpl-card" data-category="khac" hidden><div class="tpl-thumb" style="background:linear-gradient(135deg,#A7F3D0,#6EE7B7)"></div><div class="tpl-name">Ưu đãi khách thân thiết</div></div>
+  </div>
+
+  <div class="editor">
+    <div class="canvas-wrap">
+      <div class="canvas">
+        <div class="sticker">LOGO</div>
+        <div class="overlay-bar">
+          <h3>Nhà phố 3 tầng mặt tiền đường lớn</h3>
+          <div class="price">3.2 tỷ</div>
+          <div class="meta">80m² · 3 PN · Quận 7, TP.HCM · 0909 xxx xxx</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Thông tin</h2>
+      <div class="field"><label>Tiêu đề</label><input type="text" value="Nhà phố 3 tầng mặt tiền đường lớn"></div>
+      <div class="field"><label>Giá</label><input type="text" value="3.2 tỷ"></div>
+      <div class="field"><label>Diện tích</label><input type="text" value="80m²"></div>
+      <div class="field"><label>Địa chỉ</label><input type="text" value="Quận 7, TP.HCM"></div>
+      <div class="field"><label>Số điện thoại</label><input type="text" value="0909 xxx xxx"></div>
+      <div class="field"><label>Logo</label><div class="upload">Kéo thả hoặc chọn file logo</div></div>
+      <div class="field"><label>Ảnh nền</label><div class="upload">Tải ảnh lên / chọn từ thư viện</div></div>
+      <button class="btn-primary">Tải ảnh xuống</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('nav.tabs a');
+  const cards = document.querySelectorAll('.tpl-card');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', (event) => {
+      event.preventDefault();
+      const category = tab.dataset.category;
+
+      tabs.forEach((t) => t.classList.toggle('active', t === tab));
+
+      let firstVisible = null;
+      cards.forEach((card) => {
+        const matches = card.dataset.category === category;
+        card.hidden = !matches;
+        card.classList.remove('selected');
+        if (matches && !firstVisible) firstVisible = card;
+      });
+      if (firstVisible) firstVisible.classList.add('selected');
+    });
+  });
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      cards.forEach((c) => {
+        if (!c.hidden) c.classList.remove('selected');
+      });
+      card.classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>
